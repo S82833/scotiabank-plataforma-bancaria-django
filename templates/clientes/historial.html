@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Historial de Transacciones</h2>
+<p><strong>Cliente:</strong> {{ cliente.nombre_completo }} ({{ cliente.documento_identidad }})</p>
+<table class="tabla">
+  <tr><th>Fecha</th><th>Tipo</th><th>Monto (S/.)</th><th>Agencia</th><th>Estado</th></tr>
+  {% for o in operaciones %}
+  <tr>
+    <td>{{ o.fecha_hora|date:"d/m/Y H:i" }}</td><td>{{ o.get_tipo_operacion_display }}</td>
+    <td>{{ o.monto }}</td><td>{{ o.agencia|default:"-" }}</td><td>{{ o.get_estado_display }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="5">Este cliente no tiene operaciones registradas.</td></tr>{% endfor %}
+</table>
+<p style="margin-top:14px;"><a class="btn btn-gris btn-sm" href="{% url 'clientes:lista' %}">Volver</a></p>
+{% endblock %}

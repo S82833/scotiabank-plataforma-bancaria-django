@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso seguro - Scotiabank</title>
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+<div class="login-bg">
+  <form class="login-card" method="post">
+    {% csrf_token %}
+    <h1>SCOTIABANK</h1>
+    <div class="sub">Acceso seguro a la plataforma</div>
+    {% if messages %}<ul class="mensajes">{% for m in messages %}<li class="m-{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% if form.non_field_errors %}<ul class="mensajes"><li class="m-error">Usuario o contraseña incorrectos.</li></ul>{% endif %}
+    <label>Usuario</label>{{ form.username }}
+    <label>Contraseña</label>{{ form.password }}
+    <div class="login-extra">&#9744; Recordar &nbsp;&nbsp; Olvidé mi contraseña</div>
+    <button type="submit" class="btn btn-rojo">Ingresar</button>
+  </form>
+</div>
+</body>
+</html>

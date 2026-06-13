@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}Auditoría - Scotiabank{% endblock %}
+{% block contenido %}
+<h2 class="titulo">Auditoría de Operaciones (RF16)</h2>
+<table class="tabla">
+  <tr><th>Fecha y hora</th><th>Módulo</th><th>Acción</th><th>Usuario</th><th>IP</th></tr>
+  {% for r in registros %}
+  <tr>
+    <td>{{ r.fecha_hora|date:"d/m/Y H:i" }}</td>
+    <td>{{ r.modulo }}</td><td>{{ r.accion }}</td>
+    <td>{{ r.usuario|default:"-" }}</td><td>{{ r.ip_origen|default:"-" }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="5">Sin registros.</td></tr>{% endfor %}
+</table>
+{% endblock %}

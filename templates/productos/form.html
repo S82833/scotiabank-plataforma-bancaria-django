@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Solicitud de Producto Financiero</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-grid">
+    <div><label>Cliente</label>{{ form.cliente }}{{ form.cliente.errors }}</div>
+    <div><label>Tipo de producto</label>{{ form.tipo_producto }}{{ form.tipo_producto.errors }}</div>
+    <div><label>Monto solicitado (S/.)</label>{{ form.monto_solicitado }}{{ form.monto_solicitado.errors }}</div>
+    <div><label>Plazo (meses)</label>{{ form.plazo_meses }}{{ form.plazo_meses.errors }}</div>
+    <div class="full"><label>Motivo / Observaciones</label>{{ form.motivo }}</div>
+    <div class="full" style="border:1px solid #9aa7bd;border-radius:4px;padding:10px;margin-top:6px;background:#fbfdff;">
+      <strong>Resultado de evaluación (RF06):</strong><br>
+      Estado: &#9899; Pendiente &nbsp;&nbsp; &#9898; Aprobado &nbsp;&nbsp; &#9898; Rechazado
+    </div>
+    <div class="acciones">
+      <button type="submit" class="btn btn-rojo">Registrar solicitud</button>
+      <a href="{% url 'productos:lista' %}" class="btn btn-gris">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

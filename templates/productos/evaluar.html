@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Evaluar Solicitud #{{ solicitud.id }}</h2>
+<table class="tabla" style="max-width:560px;">
+  <tr><th>Cliente</th><td>{{ solicitud.cliente.nombre_completo }}</td></tr>
+  <tr><th>Tipo</th><td>{{ solicitud.get_tipo_producto_display }}</td></tr>
+  <tr><th>Monto solicitado</th><td>S/. {{ solicitud.monto_solicitado }}</td></tr>
+  <tr><th>Ingreso mensual del cliente</th><td>S/. {{ solicitud.cliente.ingreso_mensual }}</td></tr>
+</table>
+<p style="margin-top:14px;color:#555;">Al evaluar, el sistema aplicará automáticamente la regla de negocio
+crediticia (RF06) y aprobará o rechazará la solicitud (RF07).</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-rojo">Ejecutar evaluación</button>
+  <a href="{% url 'productos:lista' %}" class="btn btn-gris">Volver</a>
+</form>
+{% endblock %}

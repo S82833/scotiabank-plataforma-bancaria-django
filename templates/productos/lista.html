@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Solicitudes de Productos Financieros</h2>
+<a class="btn btn-rojo btn-sm" href="{% url 'productos:crear' %}">+ Nueva solicitud</a>
+<table class="tabla">
+  <tr><th>#</th><th>Cliente</th><th>Tipo</th><th>Monto (S/.)</th><th>Estado</th><th>Resultado</th><th>Acción</th></tr>
+  {% for s in solicitudes %}
+  <tr>
+    <td>{{ s.id }}</td><td>{{ s.cliente.nombre_completo }}</td><td>{{ s.get_tipo_producto_display }}</td>
+    <td>{{ s.monto_solicitado }}</td>
+    <td>
+      {% if s.estado == 'APROBADO' %}<span class="badge b-aprob">Aprobado</span>
+      {% elif s.estado == 'RECHAZADO' %}<span class="badge b-rech">Rechazado</span>
+      {% else %}<span class="badge b-pend">Pendiente</span>{% endif %}
+    </td>
+    <td style="font-size:12px;">{{ s.resultado_evaluacion|default:"-" }}</td>
+    <td>{% if s.estado == 'PENDIENTE' %}<a class="btn btn-navy btn-sm" href="{% url 'productos:evaluar' s.pk %}">Evaluar</a>{% else %}-{% endif %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="7">No hay solicitudes registradas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">{{ titulo }}</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-grid">
+    <div><label>Nombres</label>{{ form.nombres }}{{ form.nombres.errors }}</div>
+    <div><label>Apellidos</label>{{ form.apellidos }}{{ form.apellidos.errors }}</div>
+    <div><label>Documento de identidad</label>{{ form.documento_identidad }}{{ form.documento_identidad.errors }}</div>
+    <div><label>Correo electrónico</label>{{ form.correo }}{{ form.correo.errors }}</div>
+    <div><label>Teléfono</label>{{ form.telefono }}{{ form.telefono.errors }}</div>
+    <div><label>Ingreso mensual (S/.)</label>{{ form.ingreso_mensual }}{{ form.ingreso_mensual.errors }}</div>
+    <div class="full"><label>Dirección</label>{{ form.direccion }}{{ form.direccion.errors }}</div>
+    <div class="acciones">
+      <button type="submit" class="btn btn-rojo">Guardar</button>
+      <a href="{% url 'clientes:lista' %}" class="btn btn-gris">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

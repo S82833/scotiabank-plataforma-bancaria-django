@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Clientes</h2>
+<form method="get" style="margin-bottom:12px;">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Buscar por documento o nombre..." style="max-width:320px;display:inline-block;">
+  <button class="btn btn-navy btn-sm" type="submit">Buscar</button>
+  <a class="btn btn-rojo btn-sm" href="{% url 'clientes:crear' %}">+ Nuevo cliente</a>
+</form>
+<table class="tabla">
+  <tr><th>Documento</th><th>Nombres</th><th>Apellidos</th><th>Correo</th><th>Ingreso (S/.)</th><th>Acciones</th></tr>
+  {% for c in clientes %}
+  <tr>
+    <td>{{ c.documento_identidad }}</td><td>{{ c.nombres }}</td><td>{{ c.apellidos }}</td>
+    <td>{{ c.correo|default:"-" }}</td><td>{{ c.ingreso_mensual }}</td>
+    <td>
+      <a class="btn btn-navy btn-sm" href="{% url 'clientes:editar' c.pk %}">Editar</a>
+      <a class="btn btn-gris btn-sm" href="{% url 'clientes:historial' c.pk %}">Historial</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="6">No hay clientes registrados.</td></tr>{% endfor %}
+</table>
+{% endblock %}

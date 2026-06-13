@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Operaciones Bancarias</h2>
+<a class="btn btn-rojo btn-sm" href="{% url 'operaciones:crear' %}">+ Nueva operación</a>
+<table class="tabla">
+  <tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Monto (S/.)</th><th>Agencia</th><th>Comprobante</th></tr>
+  {% for o in operaciones %}
+  <tr>
+    <td>{{ o.id }}</td><td>{{ o.fecha_hora|date:"d/m/Y H:i" }}</td><td>{{ o.cliente.nombre_completo }}</td>
+    <td>{{ o.get_tipo_operacion_display }}</td><td>{{ o.monto }}</td><td>{{ o.agencia|default:"-" }}</td>
+    <td>{% if o.comprobante %}<a href="{% url 'operaciones:comprobante' o.comprobante.pk %}">{{ o.comprobante.numero_comprobante }}</a>{% else %}-{% endif %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="7">No hay operaciones registradas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

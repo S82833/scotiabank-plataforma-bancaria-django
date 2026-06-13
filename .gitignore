@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+
+# Entornos virtuales
+venv/
+env/
+.venv/
+
+# Base de datos local (se genera con: python manage.py migrate && seed_datos)
+db.sqlite3
+db.sqlite3-journal
+
+# Configuración de editores / IDE
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

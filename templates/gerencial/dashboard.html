@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Panel de Reportes Gerenciales</h2>
+<div class="kpis">
+  <div class="kpi"><div class="valor">{{ total_operaciones }}</div><div class="label">Operaciones registradas</div></div>
+  <div class="kpi"><div class="valor">{{ pct_aprobadas }} %</div><div class="label">Solicitudes aprobadas</div></div>
+  <div class="kpi"><div class="valor">{{ total_agencias }}</div><div class="label">Agencias activas</div></div>
+</div>
+<h4 style="color:var(--navy);">Desempeño por agencia (RF13)</h4>
+<div class="barras">
+  {% for a in desempeno %}
+    <div class="barra" style="height:{{ a.porcentaje }}%;" title="{{ a.nombre_agencia }}: {{ a.num_ops }} ops">{{ a.num_ops }}</div>
+  {% empty %}
+    <p style="color:#888;">Aún no hay operaciones registradas para mostrar el desempeño.</p>
+  {% endfor %}
+</div>
+<table class="tabla" style="margin-top:18px;">
+  <tr><th>Agencia</th><th>Región</th><th>N° operaciones</th><th>Monto total (S/.)</th></tr>
+  {% for a in desempeno %}
+  <tr><td>{{ a.nombre_agencia }}</td><td>{{ a.region|default:"-" }}</td><td>{{ a.num_ops }}</td><td>{{ a.monto }}</td></tr>
+  {% empty %}<tr><td colspan="4">Sin datos.</td></tr>{% endfor %}
+</table>
+{% endblock %}

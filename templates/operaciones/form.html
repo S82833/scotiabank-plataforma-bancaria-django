@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Registrar Operación Bancaria</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-grid">
+    <div><label>Cliente</label>{{ form.cliente }}{{ form.cliente.errors }}</div>
+    <div><label>Tipo de operación</label>{{ form.tipo_operacion }}{{ form.tipo_operacion.errors }}</div>
+    <div><label>Monto (S/.)</label>{{ form.monto }}{{ form.monto.errors }}</div>
+    <div><label>Agencia</label>{{ form.agencia }}{{ form.agencia.errors }}</div>
+    <div class="acciones">
+      <button type="submit" class="btn btn-rojo">Registrar y emitir comprobante</button>
+      <a href="{% url 'operaciones:lista' %}" class="btn btn-gris">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

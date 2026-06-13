@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2 class="titulo">Comprobante Electrónico</h2>
+<div style="max-width:480px;border:2px solid var(--navy);border-radius:6px;padding:18px;margin:0 auto;">
+  <h3 style="text-align:center;color:#d52b1e;margin:0;">SCOTIABANK</h3>
+  <p style="text-align:center;margin:2px 0 14px;color:#555;">Comprobante electrónico de operación</p>
+  <table class="tabla">
+    <tr><th>N° Comprobante</th><td>{{ c.numero_comprobante }}</td></tr>
+    <tr><th>Fecha de emisión</th><td>{{ c.fecha_emision|date:"d/m/Y H:i" }}</td></tr>
+    <tr><th>Cliente</th><td>{{ c.operacion.cliente.nombre_completo }}</td></tr>
+    <tr><th>Tipo de operación</th><td>{{ c.operacion.get_tipo_operacion_display }}</td></tr>
+    <tr><th>Monto</th><td>S/. {{ c.operacion.monto }}</td></tr>
+  </table>
+</div>
+<p style="text-align:center;margin-top:14px;"><a class="btn btn-gris btn-sm" href="{% url 'operaciones:lista' %}">Volver</a></p>
+{% endblock %}
